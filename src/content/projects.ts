@@ -1,0 +1,58 @@
+import type { Locale } from "@/lib/i18n";
+
+// The parts of each project that are the same in every language: links,
+// technologies and the screenshot. The translated text lives in fa.ts / en.ts,
+// keyed by the same id.
+
+// Every project id. fa.ts and en.ts must have text for each one.
+export const projectIds = ["sk-supplement", "novashop"] as const;
+
+export type ProjectId = (typeof projectIds)[number];
+
+export type ProjectLink = {
+  // Which label to show: a key of `ui` in the content files.
+  kind: "liveSite" | "sourceCode" | "frontend" | "backend";
+  href: string;
+};
+
+export type Project = {
+  id: ProjectId;
+  tech: string[];
+  links: ProjectLink[];
+  // A real site people can use today: shows a "Live" badge.
+  live?: boolean;
+  image?: { src: string; width: number; height: number };
+};
+
+// The order here is the order on the page.
+export const projects: Project[] = [
+  {
+    id: "sk-supplement",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "MongoDB", "Mongoose", "Zod", "Vitest", "Vercel"],
+    links: [
+      { kind: "liveSite", href: "https://sksupplement.shop" },
+      { kind: "sourceCode", href: "https://github.com/salarkarimibag-cmd/sk-supplement" },
+    ],
+    live: true,
+    image: { src: "/projects/sk-supplement.jpg", width: 1280, height: 800 },
+  },
+  {
+    id: "novashop",
+    tech: ["Next.js 16", "React 19", "Tailwind CSS", "Zustand", "Formik", "Yup", "Node.js", "Express", "MongoDB", "Mongoose", "JWT"],
+    links: [
+      { kind: "frontend", href: "https://github.com/salarkarimibag-cmd/novashop" },
+      { kind: "backend", href: "https://github.com/salarkarimibag-cmd/novashop-backend" },
+    ],
+    image: { src: "/projects/novashop.jpg", width: 1280, height: 800 },
+  },
+];
+
+// Contact links shown in the sidebar. Leave a value empty ("") to hide it.
+export const profile = {
+  github: "https://github.com/salarkarimibag-cmd",
+  linkedin: "",
+  email: "salarkarimi.bag@gmail.com",
+  // A résumé PDF per language, as a path inside /public (e.g.
+  // "/resume-fa.pdf"). Empty hides the download link for that language.
+  resume: { fa: "", en: "" } satisfies Record<Locale, string>,
+};

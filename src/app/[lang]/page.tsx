@@ -1,0 +1,93 @@
+import { notFound } from "next/navigation";
+import Sidebar from "@/components/layout/Sidebar";
+import ProjectCard from "@/components/sections/ProjectCard";
+import Section from "@/components/sections/Section";
+import { getContent } from "@/content";
+import { projects } from "@/content/projects";
+import { hasLocale } from "@/lib/i18n";
+
+export default async function HomePage({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+
+  const content = getContent(lang);
+  const { nav, ui } = content;
+
+  return (
+    <>
+      {/* Invisible until focused: keyboard users can jump past the sidebar. */}
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
+      >
+        {ui.skipToContent}
+      </a>
+
+      {/* `relative z-10` keeps the content above the Spotlight glow. */}
+      <div className="relative z-10 mx-auto min-h-screen max-w-7xl px-6 py-12 md:px-12 md:py-20 lg:px-24 lg:py-0">
+        <div className="lg:flex lg:justify-between lg:gap-4">
+          <Sidebar locale={lang} content={content} />
+
+          <main id="content" className="pt-24 lg:w-[52%] lg:py-24">
+            <Section id="about" title={nav.about}>
+              <div className="space-y-4 text-muted">
+                {content.about.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </Section>
+
+            <Section id="skills" title={nav.skills}>
+              <div className="space-y-8">
+                {content.skills.map((group) => (
+                  <div key={group.title}>
+                    <h3 className="mb-3 font-semibold">{group.title}</h3>
+                    <ul dir="ltr" className="flex flex-wrap gap-2 rtl:justify-end">
+                      {group.items.map((skill) => (
+                        <li
+                          key={skill}
+                          className="rounded-md border border-subtle px-3 py-1 text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
+                        >
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </Section>
+
+            <Section id="projects" title={nav.projects}>
+              <ol className="group/list space-y-12">
+                {projects.map((project) => (
+                  <li key={project.id}>
+                    <ProjectCard
+                      project={project}
+                      text={content.projects[project.id]}
+                      ui={ui}
+                    />
+                  </li>
+                ))}
+              </ol>
+            </Section>
+
+            <footer className="max-w-md space-y-1 pb-16 text-sm text-muted sm:pb-0">
+              <p>{ui.footer}</p>
+              <p>
+                {ui.creditPrefix}{" "}
+                <a
+                  href="https://brittanychiang.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-foreground transition-colors hover:text-accent"
+                >
+                  Brittany Chiang
+                </a>
+              </p>
+            </footer>
+          </main>
+        </div>
+      </div>
+    </>
+  );
+}
