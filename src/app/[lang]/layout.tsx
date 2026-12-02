@@ -37,6 +37,15 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       url: `/${lang}`,
       type: "website",
       locale: lang === "fa" ? "fa_IR" : "en_US",
+      // Made by scripts/og-image.mjs.
+      images: [{ url: `/og-${lang}.png`, width: 1200, height: 630, alt: meta.title }],
+    },
+    // The large-image card on X; other sites read the openGraph fields.
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description,
+      images: [`/og-${lang}.png`],
     },
   };
 }
