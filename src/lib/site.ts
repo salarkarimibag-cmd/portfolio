@@ -1,10 +1,9 @@
 // The public address of the site, used for absolute links in metadata,
-// the sitemap and robots.txt. Order of preference:
-// 1. NEXT_PUBLIC_SITE_URL, set by hand once the site has its own domain.
-// 2. The production address Vercel provides on every deployment, so links
-//    are right even before a custom domain exists.
-// 3. localhost, for development.
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// the sitemap and robots.txt. NEXT_PUBLIC_SITE_URL overrides it (for
+// example once the site has its own domain); otherwise production builds
+// use the site's Vercel domain and development uses localhost.
+const productionUrl = "https://salarkarimi.vercel.app";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? (vercelUrl ? `https://${vercelUrl}` : "http://localhost:3000");
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === "production" ? productionUrl : "http://localhost:3000");
