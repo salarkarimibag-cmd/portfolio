@@ -23,6 +23,7 @@ const en: Content = {
     socialLabel: "Contact links",
     email: "Email",
     liveSite: "Live site",
+    liveDemo: "Live demo",
     sourceCode: "Source",
     frontend: "Frontend code",
     backend: "Backend code",

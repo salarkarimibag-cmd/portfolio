@@ -11,7 +11,7 @@ export type ProjectId = (typeof projectIds)[number];
 
 export type ProjectLink = {
   // Which label to show: a key of `ui` in the content files.
-  kind: "liveSite" | "sourceCode" | "frontend" | "backend";
+  kind: "liveSite" | "liveDemo" | "sourceCode" | "frontend" | "backend";
   href: string;
 };
 
@@ -40,6 +40,7 @@ export const projects: Project[] = [
     id: "novashop",
     tech: ["Next.js 16", "React 19", "Tailwind CSS", "Zustand", "Formik", "Yup", "Node.js", "Express", "MongoDB", "Mongoose", "JWT"],
     links: [
+      { kind: "liveDemo", href: "https://novashop-chi.vercel.app" },
       { kind: "frontend", href: "https://github.com/salarkarimibag-cmd/novashop" },
       { kind: "backend", href: "https://github.com/salarkarimibag-cmd/novashop-backend" },
     ],

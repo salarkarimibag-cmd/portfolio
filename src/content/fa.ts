@@ -23,6 +23,7 @@ const fa: Content = {
     socialLabel: "راه‌های ارتباطی",
     email: "ایمیل",
     liveSite: "سایت",
+    liveDemo: "دموی آنلاین",
     sourceCode: "کد",
     frontend: "کد فرانت‌اند",
     backend: "کد بک‌اند",

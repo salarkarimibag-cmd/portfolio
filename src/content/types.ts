@@ -26,6 +26,7 @@ export type Content = {
     socialLabel: string;
     email: string;
     liveSite: string;
+    liveDemo: string;
     sourceCode: string;
     frontend: string;
     backend: string;
