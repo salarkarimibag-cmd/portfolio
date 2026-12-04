@@ -35,10 +35,10 @@ const en: Content = {
     creditPrefix: "Layout inspired by",
   },
   about: [
-    "I grew up in a small village with no programming classes and no road to university. I started with an online HTML and CSS course, and from day one I built everything I learned with my own hands.",
-    "A few years later my desktop is full of folders: dozens of practice projects, from to-do lists and login forms to my first shops, and step by step Sass, Tailwind, JavaScript, React, Redux, TypeScript and Next.js. Each folder is something I couldn't do the day before.",
-    "Then it was time to build something real. First came NovaShop, a complete store with a Next.js frontend and an Express and MongoDB backend. Then SK Supplement: in about two months, over 600 commits and 200 pull requests took it from an empty page to a live site with real payments, an admin panel and more than 400 automated tests.",
-    "This path taught me that you can learn without classes or a university, as long as you build something every day. Now I'm ready to bring that same persistence to a team or to freelance projects.",
+    "I grew up in a small village with no programming classes and no way to get to university. I started with an online HTML and CSS course, and from day one I turned everything I learned into something I built.",
+    "Today my desktop is full of folders: dozens of practice projects, from to-do lists and login forms to my first online shops. Each folder is something I couldn't do the day before.",
+    "Then it was time to build something real. First came NovaShop, a complete store with a Next.js front end and an Express and MongoDB back end. Then SK Supplement: in about two months, over 600 commits and 200 pull requests took it from an empty page to a live site with real payments, an admin panel and more than 400 automated tests.",
+    "What I enjoy most is building a feature end to end, from the interface to the server and the database, with code that's tested and easy for the next person to read. Now I'm looking for a team where I can grow alongside more experienced developers, or a freelance project I can take from idea to launch.",
   ],
   skills: [
     {
