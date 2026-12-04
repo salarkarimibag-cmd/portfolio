@@ -54,5 +54,5 @@ export const profile = {
   email: "salarkarimi.bag@gmail.com",
   // A résumé PDF per language, as a path inside /public (e.g.
   // "/resume-fa.pdf"). Empty hides the download link for that language.
-  resume: { fa: "", en: "" } satisfies Record<Locale, string>,
+  resume: { fa: "/resume-fa.pdf", en: "/resume-en.pdf" } satisfies Record<Locale, string>,
 };
