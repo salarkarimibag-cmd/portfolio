@@ -48,6 +48,35 @@ export const projects: Project[] = [
   },
 ];
 
+// Smaller practice projects, listed briefly under the main ones. Only
+// projects with a working live demo belong here: the list is proof of the
+// "dozens of practice projects" in the About text.
+export const practiceProjectIds = ["modern-food-store", "image-gallery"] as const;
+
+export type PracticeProjectId = (typeof practiceProjectIds)[number];
+
+export type PracticeProject = {
+  id: PracticeProjectId;
+  demo: string;
+  source: string;
+  tech: string[];
+};
+
+export const practiceProjects: PracticeProject[] = [
+  {
+    id: "modern-food-store",
+    demo: "https://salarkarimibag-cmd.github.io/modern-food-store/",
+    source: "https://github.com/salarkarimibag-cmd/modern-food-store",
+    tech: ["React", "Vite", "Tailwind CSS", "Framer Motion"],
+  },
+  {
+    id: "image-gallery",
+    demo: "https://salarkarimibag-cmd.github.io/Image-Gallery-Swiper/",
+    source: "https://github.com/salarkarimibag-cmd/Image-Gallery-Swiper",
+    tech: ["React", "Swiper", "Tailwind CSS"],
+  },
+];
+
 // Contact links shown in the sidebar. Leave a value empty ("") to hide it.
 export const profile = {
   github: "https://github.com/salarkarimibag-cmd",

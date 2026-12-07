@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Sidebar from "@/components/layout/Sidebar";
+import PracticeProjects from "@/components/sections/PracticeProjects";
 import ProjectCard from "@/components/sections/ProjectCard";
 import Section from "@/components/sections/Section";
 import { getContent } from "@/content";
@@ -69,6 +70,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   </li>
                 ))}
               </ol>
+
+              <PracticeProjects text={content.practice} ui={ui} />
             </Section>
 
             <footer className="max-w-md space-y-1 pb-16 text-sm text-muted sm:pb-0">

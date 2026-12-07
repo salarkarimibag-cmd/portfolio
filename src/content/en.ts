@@ -74,9 +74,23 @@ const en: Content = {
       highlights: [
         "Sign-up and login with JWT, passwords hashed with bcrypt",
         "Cart state with Zustand and validated forms with Formik and Yup",
-        "API hardened with helmet and rate limiting, image uploads with multer",
+        "API hardened with helmet, rate limiting and input sanitizing",
       ],
       imageAlt: "The NovaShop store's home page",
+    },
+  },
+  practice: {
+    title: "Some practice projects",
+    allOnGithub: "All projects on GitHub",
+    items: {
+      "modern-food-store": {
+        title: "Modern Food Store",
+        description: "A food shop with category filters, product pages, a cart, dark mode and animations.",
+      },
+      "image-gallery": {
+        title: "Image Gallery Swiper",
+        description: "A responsive image gallery with autoplay, thumbnail navigation and pagination.",
+      },
     },
   },
 };

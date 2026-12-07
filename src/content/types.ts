@@ -1,4 +1,4 @@
-import type { ProjectId } from "./projects";
+import type { PracticeProjectId, ProjectId } from "./projects";
 
 // Everything on the page that changes with the language. Both `fa.ts` and
 // `en.ts` must match this shape, so TypeScript reports a missing translation
@@ -43,6 +43,12 @@ export type Content = {
   about: string[];
   skills: { title: string; items: string[] }[];
   projects: Record<ProjectId, ProjectText>;
+  practice: {
+    title: string;
+    // The link to every repository on GitHub, under the list.
+    allOnGithub: string;
+    items: Record<PracticeProjectId, { title: string; description: string }>;
+  };
 };
 
 export type ProjectText = {
