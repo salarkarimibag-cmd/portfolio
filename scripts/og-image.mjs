@@ -23,18 +23,18 @@ const pages = {
   fa: {
     dir: "rtl",
     name: "سالار کریمی",
-    role: "توسعه‌دهنده‌ی فول‌استک وب",
-    tagline: "وب‌سایت‌های سریع، امن و کاربرپسند می‌سازم: از طراحی رابط کاربری تا سرور و پرداخت آنلاین.",
+    role: "توسعه‌دهنده‌ی فرانت‌اند (مید‌لول)",
+    tagline: "وب‌سایت‌های سریع، امن و کاربرپسند می‌سازم: از طراحی رابط کاربری تا اتصال به API و پرداخت آنلاین.",
   },
   en: {
     dir: "ltr",
     name: "Salar Karimi",
-    role: "Full-Stack Web Developer",
-    tagline: "I build fast, secure and friendly websites, from the interface down to the server and online payments.",
+    role: "Mid-Level Front-End Developer",
+    tagline: "I build fast, accessible and friendly web interfaces, connected to APIs and online payments.",
   },
 };
 
-const tech = ["Next.js", "React", "TypeScript", "Node.js", "MongoDB"];
+const tech = ["Next.js", "React", "TypeScript", "Tailwind CSS"];
 
 function html({ dir, name, role, tagline }, lang) {
   return `<!doctype html>
