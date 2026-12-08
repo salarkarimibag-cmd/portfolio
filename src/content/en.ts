@@ -2,7 +2,7 @@ import type { Content } from "./types";
 
 const en: Content = {
   meta: {
-    title: "Salar Karimi | Web Developer",
+    title: "Salar Karimi | Front-End Developer",
     description:
       "Portfolio of Salar Karimi, a mid-level front-end developer working with Next.js, React, TypeScript and Tailwind CSS.",
   },
