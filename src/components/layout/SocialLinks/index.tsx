@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/Icons";
+import { GitHubIcon, LinkedInIcon, MailIcon, TelegramIcon } from "@/components/ui/Icons";
 import { profile } from "@/content/projects";
 import type { Content } from "@/content/types";
 
@@ -10,6 +10,7 @@ export default function SocialLinks({ ui }: { ui: Content["ui"] }) {
   const links: SocialLink[] = [
     { label: "GitHub", href: profile.github, icon: <GitHubIcon className={iconClass} /> },
     { label: "LinkedIn", href: profile.linkedin, icon: <LinkedInIcon className={iconClass} /> },
+    { label: "Telegram", href: profile.telegram, icon: <TelegramIcon className={iconClass} /> },
     { label: ui.email, href: profile.email && `mailto:${profile.email}`, icon: <MailIcon className={iconClass} /> },
   ];
 

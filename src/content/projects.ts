@@ -81,6 +81,7 @@ export const practiceProjects: PracticeProject[] = [
 export const profile = {
   github: "https://github.com/salarkarimibag-cmd",
   linkedin: "https://www.linkedin.com/in/salarkarimi",
+  telegram: "https://t.me/salarkarimi021",
   email: "salarkarimi.bag@gmail.com",
   // A résumé PDF per language, as a path inside /public (e.g.
   // "/resume-fa.pdf"). Empty hides the download link for that language.
