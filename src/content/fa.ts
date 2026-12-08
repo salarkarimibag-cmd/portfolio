@@ -2,7 +2,7 @@ import type { Content } from "./types";
 
 const fa: Content = {
   meta: {
-    title: "سالار کریمی | توسعه‌دهنده‌ی وب",
+    title: "سالار کریمی | توسعه‌دهنده‌ی فرانت‌اند",
     description:
       "پورتفولیوی سالار کریمی، توسعه‌دهنده‌ی فرانت‌اند (مید‌لول) با Next.js، React، TypeScript و Tailwind CSS.",
   },
