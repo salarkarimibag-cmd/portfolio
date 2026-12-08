@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { notFound } from "next/navigation";
 import Spotlight from "@/components/ui/Spotlight";
 import ThemeScript from "@/components/ui/ThemeScript";
@@ -71,6 +72,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <body className="leading-relaxed">
         <Spotlight />
         {children}
+        {/* Vercel Web Analytics: counts visits and where they came from,
+            without cookies. Turn it on under the project's Analytics tab. */}
+        <Analytics />
       </body>
     </html>
   );

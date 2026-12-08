@@ -17,7 +17,8 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next.js internals (/_next) and files with an extension
-  // (favicon.ico, images in /public), which have no language.
-  matcher: ["/((?!_next|.*\\..*).*)"],
+  // Skip Next.js internals (/_next), Vercel's own routes (/_vercel, where
+  // Analytics sends its visits) and files with an extension (favicon.ico,
+  // images in /public), which have no language.
+  matcher: ["/((?!_next|_vercel|.*\\..*).*)"],
 };

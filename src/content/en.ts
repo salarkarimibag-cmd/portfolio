@@ -9,7 +9,7 @@ const en: Content = {
   name: "Salar Karimi",
   role: "Full-Stack Web Developer",
   tagline: "I build fast, secure and friendly websites, from the interface down to the server and online payments.",
-  availability: "Available for full-time and freelance work",
+  availability: "Available for full-time work (Tehran or remote) and freelance projects",
   nav: {
     label: "Page sections",
     about: "About",
