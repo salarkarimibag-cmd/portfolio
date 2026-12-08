@@ -4,11 +4,11 @@ const en: Content = {
   meta: {
     title: "Salar Karimi | Web Developer",
     description:
-      "Portfolio of Salar Karimi, a full-stack web developer working with Next.js, React, TypeScript and MongoDB.",
+      "Portfolio of Salar Karimi, a mid-level front-end developer working with Next.js, React, TypeScript and Tailwind CSS.",
   },
   name: "Salar Karimi",
-  role: "Full-Stack Web Developer",
-  tagline: "I build fast, secure and friendly websites, from the interface down to the server and online payments.",
+  role: "Mid-Level Front-End Developer",
+  tagline: "I build fast, accessible and friendly web interfaces, connected to APIs and online payments.",
   availability: "Available for full-time work (Tehran or remote) and freelance projects",
   nav: {
     label: "Page sections",
