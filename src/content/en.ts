@@ -9,7 +9,7 @@ const en: Content = {
   name: "Salar Karimi",
   role: "Mid-Level Front-End Developer",
   tagline: "I build fast, accessible and friendly web interfaces, connected to APIs and online payments.",
-  availability: "Available for full-time work (Tehran or remote) and freelance projects",
+  availability: "Available for full-time work (Tehran, Karaj or remote; open to relocation) and freelance projects",
   nav: {
     label: "Page sections",
     about: "About",
@@ -36,10 +36,10 @@ const en: Content = {
     creditPrefix: "Layout inspired by",
   },
   about: [
-    "I grew up in a small village, far from the tech world. I studied software engineering, first an associate degree in Kermanshah, then a B.Sc. in Sanandaj. University gave me the theory; the craft came later. I picked up an online HTML and CSS course and made myself one rule: everything I learn becomes something I build.",
-    "Today my desktop is full of folders: dozens of practice projects, from to-do lists and login forms to my first online shops. Each folder is something I couldn't do the day before.",
-    "Then it was time to build something real. First came NovaShop, a complete store with a Next.js front end and an Express and MongoDB back end. Then SK Supplement: in about two months, over 600 commits and 200 pull requests took it from an empty page to a live site with real payments, an admin panel and more than 400 automated tests.",
-    "What I enjoy most is building a feature end to end, from the interface to the server and the database, with code that's tested and easy for the next person to read. Now I'm looking for a team where I can grow alongside more experienced developers, or a freelance project I can take from idea to launch.",
+    "I grew up in a small village, far from the tech world, and studied software engineering: first an associate degree in Kermanshah, then a B.Sc. in Sanandaj. University gave me the theory; I learned the craft by building, with one rule: everything I learn has to become a real product.",
+    "My first serious project was NovaShop, a complete online store with a Next.js front end and a separate Express and MongoDB API. Then I built SK Supplement: in about two months, over 600 commits and 200 pull requests took it from an empty page to a live store with real payments, an admin panel and more than 400 automated tests.",
+    "On the front end, I care about the details users feel: fast pages, clean right-to-left layouts, accessible forms, and prices that are always calculated on the server, never in the browser. My code is typed and tested, and easy for the next developer to read.",
+    "I'm looking for a mid-level front-end role where I can own features from design to release and help a strong team raise the bar, or a freelance project I can take from idea to launch.",
   ],
   skills: [
     {
