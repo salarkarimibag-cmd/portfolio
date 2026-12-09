@@ -36,7 +36,7 @@ const en: Content = {
     creditPrefix: "Layout inspired by",
   },
   about: [
-    "I grew up in a small village with no programming classes and no way to get to university. I started with an online HTML and CSS course, and from day one I turned everything I learned into something I built.",
+    "I grew up in a small village, far from the tech world. I studied software engineering, first an associate degree in Kermanshah, then a B.Sc. in Sanandaj. University gave me the theory; the craft came later. I picked up an online HTML and CSS course and made myself one rule: everything I learn becomes something I build.",
     "Today my desktop is full of folders: dozens of practice projects, from to-do lists and login forms to my first online shops. Each folder is something I couldn't do the day before.",
     "Then it was time to build something real. First came NovaShop, a complete store with a Next.js front end and an Express and MongoDB back end. Then SK Supplement: in about two months, over 600 commits and 200 pull requests took it from an empty page to a live site with real payments, an admin panel and more than 400 automated tests.",
     "What I enjoy most is building a feature end to end, from the interface to the server and the database, with code that's tested and easy for the next person to read. Now I'm looking for a team where I can grow alongside more experienced developers, or a freelance project I can take from idea to launch.",
