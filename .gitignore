@@ -36,6 +36,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# résumé copies with phone numbers, for job applications only
+/scripts/resume.private.json
+/resume-private/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
