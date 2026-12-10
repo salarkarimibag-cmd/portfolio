@@ -49,7 +49,7 @@ export default function CopyEmail({ email, copyLabel, copiedLabel }: CopyEmailPr
         <CopyIcon className="h-4 w-4 opacity-60 transition-opacity group-hover:opacity-100" />
       )}
       {/* aria-live: screen readers announce "Copied" when it appears. */}
-      <span aria-live="polite" className="text-xs text-green-600 dark:text-green-400">
+      <span aria-live="polite" className="text-xs text-green-700 dark:text-green-400">
         {copied ? copiedLabel : ""}
       </span>
       <span className="sr-only">{copyLabel}</span>
