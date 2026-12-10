@@ -51,7 +51,7 @@ export default function ProjectCard({ project, text, ui }: ProjectCardProps) {
         {(project.live || text.badges) && (
           <ul className="mt-2 flex flex-wrap gap-2 text-xs font-medium">
             {project.live && (
-              <li className="inline-flex items-center gap-1.5 rounded-full bg-green-500/10 px-2.5 py-0.5 text-green-700 dark:text-green-400">
+              <li className="inline-flex items-center gap-1.5 rounded-full bg-green-500/10 px-2.5 py-0.5 text-green-800 dark:text-green-400">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
                 {ui.live}
               </li>
