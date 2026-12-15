@@ -64,3 +64,7 @@ node scripts/resume.mjs
 ## Credits
 
 Layout inspired by [Brittany Chiang](https://brittanychiang.com).
+
+## License
+
+The code is [MIT-licensed](LICENSE). The personal content is not: the text in `src/content/`, the résumés, the screenshots and preview images in `public/`, and the name and likeness of Salar Karimi. All rights reserved. The Vazirmatn font keeps its own license (SIL OFL).
