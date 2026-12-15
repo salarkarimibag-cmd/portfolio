@@ -29,50 +29,55 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <div className="lg:flex lg:justify-between lg:gap-4">
           <Sidebar locale={lang} content={content} />
 
-          <main id="content" className="pt-24 lg:w-[52%] lg:py-24">
-            <Section id="about" title={nav.about}>
-              <div className="space-y-4 text-muted">
-                {content.about.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-            </Section>
+          {/* The footer sits beside <main>, not inside it, so screen readers
+              list it as the page's footer (contentinfo landmark). */}
+          <div className="pt-24 lg:w-[52%] lg:py-24">
+            <main id="content">
+              <Section id="about" title={nav.about}>
+                <div className="space-y-4 text-muted">
+                  {content.about.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </Section>
 
-            <Section id="skills" title={nav.skills}>
-              <div className="space-y-8">
-                {content.skills.map((group) => (
-                  <div key={group.title}>
-                    <h3 className="mb-3 font-semibold">{group.title}</h3>
-                    <ul dir="ltr" className="flex flex-wrap gap-2 rtl:justify-end">
-                      {group.items.map((skill) => (
-                        <li
-                          key={skill}
-                          className="rounded-md border border-subtle px-3 py-1 text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
-                        >
-                          {skill}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </Section>
+              <Section id="skills" title={nav.skills}>
+                <div className="space-y-8">
+                  {content.skills.map((group) => (
+                    <div key={group.title}>
+                      <h3 className="mb-3 font-semibold">{group.title}</h3>
+                      {/* Skill names are English in both languages. */}
+                      <ul lang="en" dir="ltr" className="flex flex-wrap gap-2 rtl:justify-end">
+                        {group.items.map((skill) => (
+                          <li
+                            key={skill}
+                            className="rounded-md border border-subtle px-3 py-1 text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
+                          >
+                            {skill}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </Section>
 
-            <Section id="projects" title={nav.projects}>
-              <ol className="group/list space-y-12">
-                {projects.map((project) => (
-                  <li key={project.id}>
-                    <ProjectCard
-                      project={project}
-                      text={content.projects[project.id]}
-                      ui={ui}
-                    />
-                  </li>
-                ))}
-              </ol>
+              <Section id="projects" title={nav.projects}>
+                <ol className="group/list space-y-12">
+                  {projects.map((project) => (
+                    <li key={project.id}>
+                      <ProjectCard
+                        project={project}
+                        text={content.projects[project.id]}
+                        ui={ui}
+                      />
+                    </li>
+                  ))}
+                </ol>
 
-              <PracticeProjects text={content.practice} ui={ui} />
-            </Section>
+                <PracticeProjects text={content.practice} ui={ui} />
+              </Section>
+            </main>
 
             <footer className="max-w-md space-y-1 pb-16 text-sm text-muted sm:pb-0">
               <p>{ui.footer}</p>
@@ -82,13 +87,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                   href="https://brittanychiang.com"
                   target="_blank"
                   rel="noreferrer"
+                  lang="en"
                   className="font-medium text-foreground transition-colors hover:text-accent"
                 >
                   Brittany Chiang
                 </a>
               </p>
             </footer>
-          </main>
+          </div>
         </div>
       </div>
     </>

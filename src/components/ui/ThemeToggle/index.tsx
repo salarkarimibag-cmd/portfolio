@@ -37,7 +37,9 @@ export default function ThemeToggle({ label }: { label: string }) {
       aria-label={label}
       dir="ltr"
       onClick={toggleTheme}
-      className="relative h-7 w-12 shrink-0 cursor-pointer rounded-full bg-subtle transition-colors duration-300 dark:bg-accent"
+      // Light mode: a `muted` track, so the switch and its white knob stand
+      // out from the page (WCAG asks for 3:1; this is about 7:1).
+      className="relative h-7 w-12 shrink-0 cursor-pointer rounded-full bg-muted transition-colors duration-300 dark:bg-accent"
     >
       <span className="absolute top-0.5 left-0.5 flex h-6 w-6 items-center justify-center rounded-full bg-white text-stone-800 shadow-md transition-transform duration-300 dark:translate-x-5">
         <svg
@@ -46,7 +48,7 @@ export default function ThemeToggle({ label }: { label: string }) {
           fill="none"
           stroke="currentColor"
           strokeWidth={2}
-          className="absolute h-4 w-4 text-amber-500 transition-all duration-300 dark:scale-0 dark:-rotate-90 dark:opacity-0"
+          className="absolute h-4 w-4 text-amber-600 transition-all duration-300 dark:scale-0 dark:-rotate-90 dark:opacity-0"
         >
           <circle cx="12" cy="12" r="4.5" fill="currentColor" />
           <path

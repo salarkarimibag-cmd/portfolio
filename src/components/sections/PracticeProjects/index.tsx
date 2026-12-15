@@ -45,7 +45,8 @@ export default function PracticeProjects({ text, ui }: PracticeProjectsProps) {
                     The dots keep two-word names like "Tailwind CSS" apart. */}
                 <p dir="ltr" className="text-xs text-muted">
                   <span className="sr-only">{ui.techStack}: </span>
-                  {project.tech.join(" · ")}
+                  {/* English names: read with an English voice. */}
+                  <span lang="en">{project.tech.join(" · ")}</span>
                 </p>
               </div>
             </li>

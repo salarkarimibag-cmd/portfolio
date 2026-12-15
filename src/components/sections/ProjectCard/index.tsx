@@ -16,8 +16,9 @@ export default function ProjectCard({ project, text, ui }: ProjectCardProps) {
   return (
     // `group/list` is on the parent <ol>: hovering one card dims the others.
     <article className="group relative grid gap-4 pb-1 transition-opacity sm:grid-cols-8 sm:gap-8 md:gap-4 lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
-      {/* The card's hover background, drawn a little outside the content. */}
-      <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-xl transition-colors lg:-inset-x-6 lg:block lg:group-hover:bg-card" />
+      {/* The card's hover background, drawn a little outside the content.
+          `group-focus-within` shows it to keyboard users too. */}
+      <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-xl transition-colors lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-focus-within:bg-card" />
 
       {project.image && (
         <Image
@@ -91,8 +92,9 @@ export default function ProjectCard({ project, text, ui }: ProjectCardProps) {
         </ul>
 
         {/* Technology names stay in English in both languages, so dir="ltr"
-            keeps their order and punctuation correct inside Persian text. */}
-        <ul aria-label={ui.techStack} dir="ltr" className="mt-4 flex flex-wrap gap-2 rtl:justify-end">
+            keeps their order and punctuation correct inside Persian text,
+            and lang="en" lets screen readers pronounce them in English. */}
+        <ul aria-label={ui.techStack} lang="en" dir="ltr" className="mt-4 flex flex-wrap gap-2 rtl:justify-end">
           {project.tech.map((tech) => (
             <li key={tech} className="rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
               {tech}

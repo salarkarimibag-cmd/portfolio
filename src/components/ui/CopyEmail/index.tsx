@@ -42,7 +42,9 @@ export default function CopyEmail({ email, copyLabel, copiedLabel }: CopyEmailPr
       dir="ltr"
       className="group inline-flex cursor-pointer items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
     >
-      <span className="font-medium">{email}</span>
+      <span lang="en" className="font-medium">
+        {email}
+      </span>
       {copied ? (
         <CheckIcon className="h-4 w-4 text-green-600 dark:text-green-400" />
       ) : (
