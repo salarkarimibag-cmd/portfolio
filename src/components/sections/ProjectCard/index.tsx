@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ExternalLink from "@/components/ui/ExternalLink";
 import { ArrowIcon } from "@/components/ui/Icons";
 import type { Project } from "@/content/projects";
 import type { Content, ProjectText } from "@/content/types";
@@ -14,8 +15,9 @@ export default function ProjectCard({ project, text, ui }: ProjectCardProps) {
   const [primaryLink] = project.links;
 
   return (
-    // `group/list` is on the parent <ol>: hovering one card dims the others.
-    <article className="group relative grid gap-4 pb-1 transition-opacity sm:grid-cols-8 sm:gap-8 md:gap-4 lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
+    // `group/list` is on the parent <ol>: hovering one card dims the others
+    // (to 70%, so their text stays fairly readable).
+    <article className="group relative grid gap-4 pb-1 transition-opacity sm:grid-cols-8 sm:gap-8 md:gap-4 lg:group-hover/list:opacity-70 lg:hover:opacity-100!">
       {/* The card's hover background, drawn a little outside the content.
           `group-focus-within` shows it to keyboard users too. */}
       <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-xl transition-colors lg:-inset-x-6 lg:block lg:group-hover:bg-card lg:group-focus-within:bg-card" />
@@ -35,10 +37,9 @@ export default function ProjectCard({ project, text, ui }: ProjectCardProps) {
 
       <div className={`z-10 ${project.image ? "sm:col-span-6" : "sm:col-span-8"}`}>
         <h3 className="font-semibold leading-snug">
-          <a
+          <ExternalLink
             href={primaryLink.href}
-            target="_blank"
-            rel="noreferrer"
+            newTabLabel={ui.newTab}
             className="inline-flex items-baseline gap-1 transition-colors hover:text-accent focus-visible:text-accent"
           >
             {/* Stretches the title link over the whole card, so the card
@@ -46,13 +47,13 @@ export default function ProjectCard({ project, text, ui }: ProjectCardProps) {
             <span className="absolute -inset-x-4 -inset-y-2.5 hidden rounded md:-inset-x-6 md:-inset-y-4 lg:block" />
             {text.title}
             <ArrowIcon className="h-4 w-4 shrink-0 translate-y-0.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
-          </a>
+          </ExternalLink>
         </h3>
 
         {(project.live || text.badges) && (
           <ul className="mt-2 flex flex-wrap gap-2 text-xs font-medium">
             {project.live && (
-              <li className="inline-flex items-center gap-1.5 rounded-full bg-green-500/10 px-2.5 py-0.5 text-green-800 dark:text-green-400">
+              <li className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-0.5 text-success">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
                 {ui.live}
               </li>
@@ -78,15 +79,14 @@ export default function ProjectCard({ project, text, ui }: ProjectCardProps) {
         <ul className="relative z-20 mt-3 flex flex-wrap gap-4 text-sm font-medium">
           {project.links.map((link) => (
             <li key={link.href}>
-              <a
+              <ExternalLink
                 href={link.href}
-                target="_blank"
-                rel="noreferrer"
+                newTabLabel={ui.newTab}
                 className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-accent"
               >
                 {ui[link.kind]}
                 <ArrowIcon className="h-3.5 w-3.5" />
-              </a>
+              </ExternalLink>
             </li>
           ))}
         </ul>

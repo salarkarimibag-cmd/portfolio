@@ -1,5 +1,7 @@
+import ExternalLink from "@/components/ui/ExternalLink";
 import { ArrowIcon } from "@/components/ui/Icons";
-import { practiceProjects, profile } from "@/content/projects";
+import { profile } from "@/content/profile";
+import { practiceProjects } from "@/content/projects";
 import type { Content } from "@/content/types";
 
 type PracticeProjectsProps = {
@@ -20,27 +22,25 @@ export default function PracticeProjects({ text, ui }: PracticeProjectsProps) {
 
           return (
             <li key={project.id}>
-              <a
+              <ExternalLink
                 href={project.demo}
-                target="_blank"
-                rel="noreferrer"
+                newTabLabel={ui.newTab}
                 className="inline-flex items-baseline gap-1 font-medium transition-colors hover:text-accent"
               >
                 {item.title}
                 <ArrowIcon className="h-3.5 w-3.5 shrink-0" />
-              </a>
+              </ExternalLink>
               <p className="mt-1 text-sm text-muted">{item.description}</p>
 
               <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-                <a
+                <ExternalLink
                   href={project.source}
-                  target="_blank"
-                  rel="noreferrer"
+                  newTabLabel={ui.newTab}
                   className="inline-flex items-center gap-1 font-medium transition-colors hover:text-accent"
                 >
                   {ui.sourceCode}
                   <ArrowIcon className="h-3.5 w-3.5" />
-                </a>
+                </ExternalLink>
                 {/* Same as the main cards: tech names stay left-to-right.
                     The dots keep two-word names like "Tailwind CSS" apart. */}
                 <p dir="ltr" className="text-xs text-muted">
@@ -54,15 +54,14 @@ export default function PracticeProjects({ text, ui }: PracticeProjectsProps) {
         })}
       </ul>
 
-      <a
+      <ExternalLink
         href={`${profile.github}?tab=repositories`}
-        target="_blank"
-        rel="noreferrer"
+        newTabLabel={ui.newTab}
         className="mt-8 inline-flex items-center gap-1 text-sm font-medium transition-colors hover:text-accent"
       >
         {text.allOnGithub}
         <ArrowIcon className="h-3.5 w-3.5" />
-      </a>
+      </ExternalLink>
     </div>
   );
 }

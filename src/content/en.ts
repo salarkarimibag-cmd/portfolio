@@ -30,6 +30,8 @@ const en: Content = {
     techStack: "Tech stack",
     copyEmail: "Copy email address",
     emailCopied: "Copied",
+    copyFailed: "Couldn't copy. The address is selected, so copy it yourself",
+    newTab: "opens in a new tab",
     live: "Live",
     resume: "Download résumé",
     footer: "Designed and coded with Next.js and Tailwind CSS, hosted on Vercel.",

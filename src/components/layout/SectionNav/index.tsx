@@ -37,7 +37,8 @@ export default function SectionNav({ items, label }: { items: NavItem[]; label: 
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
-                aria-current={isActive ? "true" : undefined}
+                // "location": the current spot within this page.
+                aria-current={isActive ? "location" : undefined}
                 className="group flex items-center gap-4 py-1"
               >
                 <span

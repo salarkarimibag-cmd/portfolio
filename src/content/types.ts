@@ -33,6 +33,10 @@ export type Content = {
     techStack: string;
     copyEmail: string;
     emailCopied: string;
+    // Shown when the browser refuses to copy; the address is selected instead.
+    copyFailed: string;
+    // Read by screen readers after links that open a new tab.
+    newTab: string;
     live: string;
     resume: string;
     footer: string;

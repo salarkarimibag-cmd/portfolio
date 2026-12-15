@@ -3,6 +3,7 @@ import Sidebar from "@/components/layout/Sidebar";
 import PracticeProjects from "@/components/sections/PracticeProjects";
 import ProjectCard from "@/components/sections/ProjectCard";
 import Section from "@/components/sections/Section";
+import ExternalLink from "@/components/ui/ExternalLink";
 import { getContent } from "@/content";
 import { projects } from "@/content/projects";
 import { hasLocale } from "@/lib/i18n";
@@ -19,7 +20,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {/* Invisible until focused: keyboard users can jump past the sidebar. */}
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
+        className="sr-only focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
       >
         {ui.skipToContent}
       </a>
@@ -32,7 +33,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           {/* The footer sits beside <main>, not inside it, so screen readers
               list it as the page's footer (contentinfo landmark). */}
           <div className="pt-24 lg:w-[52%] lg:py-24">
-            <main id="content">
+            {/* tabIndex={-1}: the skip link moves keyboard focus here in
+                every browser; `outline-none` because <main> isn't a control. */}
+            <main id="content" tabIndex={-1} className="outline-none">
               <Section id="about" title={nav.about}>
                 <div className="space-y-4 text-muted">
                   {content.about.map((paragraph) => (
@@ -51,7 +54,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
                         {group.items.map((skill) => (
                           <li
                             key={skill}
-                            className="rounded-md border border-subtle px-3 py-1 text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
+                            // No hover effect: these are labels, not buttons.
+                            className="rounded-md border border-subtle px-3 py-1 text-sm text-muted"
                           >
                             {skill}
                           </li>
@@ -83,15 +87,13 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <p>{ui.footer}</p>
               <p>
                 {ui.creditPrefix}{" "}
-                <a
+                <ExternalLink
                   href="https://brittanychiang.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  lang="en"
+                  newTabLabel={ui.newTab}
                   className="font-medium text-foreground transition-colors hover:text-accent"
                 >
-                  Brittany Chiang
-                </a>
+                  <span lang="en">Brittany Chiang</span>
+                </ExternalLink>
               </p>
             </footer>
           </div>

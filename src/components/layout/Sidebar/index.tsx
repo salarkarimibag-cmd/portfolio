@@ -2,9 +2,10 @@ import Link from "next/link";
 import SectionNav from "@/components/layout/SectionNav";
 import SocialLinks from "@/components/layout/SocialLinks";
 import CopyEmail from "@/components/ui/CopyEmail";
+import ExternalLink from "@/components/ui/ExternalLink";
 import { DownloadIcon } from "@/components/ui/Icons";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import { profile } from "@/content/projects";
+import { profile } from "@/content/profile";
 import type { Content } from "@/content/types";
 import { otherLocale, type Locale } from "@/lib/i18n";
 
@@ -30,30 +31,34 @@ export default function Sidebar({ locale, content }: { locale: Locale; content: 
           {/* A green dot with a ping ring; `motion-safe:` skips the animation
               for visitors who asked their system for less motion. */}
           <span aria-hidden="true" className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75 motion-safe:animate-ping" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+            <span className="absolute inline-flex h-full w-full rounded-full bg-success-dot opacity-75 motion-safe:animate-ping" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-success-dot" />
           </span>
           {availability}
         </p>
 
         {profile.email && (
           <div className="mt-3">
-            <CopyEmail email={profile.email} copyLabel={ui.copyEmail} copiedLabel={ui.emailCopied} />
+            <CopyEmail
+              email={profile.email}
+              copyLabel={ui.copyEmail}
+              copiedLabel={ui.emailCopied}
+              failedLabel={ui.copyFailed}
+            />
           </div>
         )}
 
         {resume && (
           // Opens the PDF in a new tab, where the browser shows it and
           // offers its own download button.
-          <a
+          <ExternalLink
             href={resume}
-            target="_blank"
-            rel="noreferrer"
+            newTabLabel={ui.newTab}
             className="mt-4 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-background transition-opacity hover:opacity-90"
           >
             <DownloadIcon className="h-4 w-4" />
             {ui.resume}
-          </a>
+          </ExternalLink>
         )}
 
         <SectionNav
@@ -70,12 +75,13 @@ export default function Sidebar({ locale, content }: { locale: Locale; content: 
         <SocialLinks ui={ui} />
         <span aria-hidden="true" className="h-6 w-px bg-subtle" />
         {/* `lang`/`hrefLang` tell screen readers and search engines which
-            language the label and the linked page are in. */}
+            language the label and the linked page are in. The `before:`
+            layer widens the click/tap area to about 44px tall. */}
         <Link
           href={`/${other}`}
           lang={other}
           hrefLang={other}
-          className="rounded-md border border-subtle px-3 py-1 text-sm font-medium text-muted transition-colors hover:border-accent hover:text-accent"
+          className="relative rounded-md border border-subtle px-3 py-1 text-sm before:absolute before:-inset-2 before:content-[''] font-medium text-muted transition-colors hover:border-accent hover:text-accent"
         >
           {ui.switchLanguage}
         </Link>

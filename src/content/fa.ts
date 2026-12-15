@@ -30,6 +30,8 @@ const fa: Content = {
     techStack: "تکنولوژی‌ها",
     copyEmail: "کپی آدرس ایمیل",
     emailCopied: "کپی شد",
+    copyFailed: "کپی نشد؛ آدرس انتخاب شد، خودتان کپی کنید",
+    newTab: "در برگه‌ی جدید باز می‌شود",
     live: "آنلاین",
     resume: "دانلود رزومه",
     footer: "طراحی و کدنویسی با Next.js و Tailwind CSS، میزبانی روی Vercel.",
