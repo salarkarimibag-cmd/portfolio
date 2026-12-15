@@ -11,7 +11,16 @@
 
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { chromium } from "playwright";
+// Playwright isn't a dependency of the site, so it may be missing: say how
+// to install it instead of failing with ERR_MODULE_NOT_FOUND.
+const { chromium } = await import("playwright").catch(() => {
+  console.error(
+    "Playwright is not installed. Run:\n" +
+      "  npx -y playwright@1.62.1 install chromium   (once)\n" +
+      "  npm i --no-save playwright@1.62.1",
+  );
+  process.exit(1);
+});
 
 const root = path.join(import.meta.dirname, "..");
 const vazirmatn =
@@ -245,6 +254,7 @@ function html(r, lang, phones) {
 
 const privatePath = path.join(import.meta.dirname, "resume.private.json");
 const privatePhones = existsSync(privatePath) ? JSON.parse(readFileSync(privatePath, "utf8")) : null;
+if (!privatePhones) console.log("no scripts/resume.private.json: skipping the copies with phone numbers");
 
 const browser = await chromium.launch();
 const page = await browser.newPage();

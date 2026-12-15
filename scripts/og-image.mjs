@@ -11,7 +11,16 @@
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { chromium } from "playwright";
+// Playwright isn't a dependency of the site, so it may be missing: say how
+// to install it instead of failing with ERR_MODULE_NOT_FOUND.
+const { chromium } = await import("playwright").catch(() => {
+  console.error(
+    "Playwright is not installed. Run:\n" +
+      "  npx -y playwright@1.62.1 install chromium   (once)\n" +
+      "  npm i --no-save playwright@1.62.1",
+  );
+  process.exit(1);
+});
 
 const root = path.join(import.meta.dirname, "..");
 // Inlined: a page made with setContent may not load file:// URLs.
