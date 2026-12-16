@@ -5,8 +5,10 @@ import ProjectCard from "@/components/sections/ProjectCard";
 import Section from "@/components/sections/Section";
 import ExternalLink from "@/components/ui/ExternalLink";
 import { getContent } from "@/content";
+import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { hasLocale } from "@/lib/i18n";
+import { SITE_URL } from "@/lib/site";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -15,8 +17,35 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const content = getContent(lang);
   const { nav, ui } = content;
 
+  // Structured data (JSON-LD) for search engines: says this page is the
+  // profile of one person, with their job and their profiles elsewhere.
+  const pageUrl = `${SITE_URL}/${lang}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: pageUrl,
+    inLanguage: lang,
+    name: content.meta.title,
+    mainEntity: {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: content.name,
+      jobTitle: content.role,
+      description: content.meta.description,
+      url: pageUrl,
+      sameAs: [profile.github, profile.linkedin, profile.telegram].filter(Boolean),
+      knowsAbout: content.skills.flatMap((group) => group.items),
+    },
+  };
+
   return (
     <>
+      {/* `<` escaped, as the Next.js JSON-LD guide advises, so no text in
+          the data can close the script tag. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* Invisible until focused: keyboard users can jump past the sidebar. */}
       <a
         href="#content"

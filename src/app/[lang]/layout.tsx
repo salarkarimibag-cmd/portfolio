@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Spotlight from "@/components/ui/Spotlight";
 import ThemeScript from "@/components/ui/ThemeScript";
 import { getContent } from "@/content";
-import { directionOf, hasLocale, locales } from "@/lib/i18n";
+import { defaultLocale, directionOf, hasLocale, locales } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 import { geist, vazirmatn } from "../fonts";
 import "../globals.css";
@@ -28,9 +28,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     // languages, so each shows up for the right searchers.
     alternates: {
       canonical: `/${lang}`,
-      // x-default: the page for searchers in any other language. "/"
-      // redirects to the language their browser asks for.
-      languages: { fa: "/fa", en: "/en", "x-default": "/" },
+      // x-default: the page for searchers in any other language. It names
+      // the default language's page itself, not "/", which only redirects.
+      languages: { fa: "/fa", en: "/en", "x-default": `/${defaultLocale}` },
     },
     openGraph: {
       title: meta.title,
