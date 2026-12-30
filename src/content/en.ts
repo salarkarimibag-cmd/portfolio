@@ -70,6 +70,19 @@ const en: Content = {
       badges: ["400+ tests", "200+ PRs"],
       imageAlt: "The SK Supplement store's home page",
     },
+    "anatomy-of-time": {
+      title: "Anatomy of Time",
+      description:
+        "A 3D mechanical watch that opens layer by layer as you scroll. An unofficial concept project, not affiliated with Fossil.",
+      highlights: [
+        "Five scenes tied to scroll, with turning gears and hands that show the local time",
+        "Metal, leather and shadows drawn with custom GLSL shaders",
+        "In Persian and English, with its own camera views for phones and support for reduced motion",
+        "Based on a 3D model by Roberto Domínguez (CC BY 4.0)",
+      ],
+      badges: ["Concept project", "3D"],
+      imageAlt: "A 3D watch with an open dial that shows its gears, on a dark red background",
+    },
     novashop: {
       title: "NovaShop",
       description: "An online store with a Next.js frontend and a separate Express + MongoDB API.",

@@ -3,7 +3,7 @@
 // keyed by the same id.
 
 // Every project id. fa.ts and en.ts must have text for each one.
-export const projectIds = ["sk-supplement", "novashop"] as const;
+export const projectIds = ["sk-supplement", "anatomy-of-time", "novashop"] as const;
 
 export type ProjectId = (typeof projectIds)[number];
 
@@ -33,6 +33,15 @@ export const projects: Project[] = [
     ],
     live: true,
     image: { src: "/projects/sk-supplement.jpg", width: 1280, height: 800 },
+  },
+  {
+    id: "anatomy-of-time",
+    tech: ["Next.js 16", "React 19", "TypeScript", "Three.js", "React Three Fiber", "GLSL", "GSAP", "Tailwind CSS"],
+    links: [
+      { kind: "liveSite", href: "https://anatomy-of-time-chi.vercel.app" },
+      { kind: "sourceCode", href: "https://github.com/salarkarimibag-cmd/anatomy-of-time" },
+    ],
+    image: { src: "/projects/anatomy-of-time.jpg", width: 1280, height: 800 },
   },
   {
     id: "novashop",
