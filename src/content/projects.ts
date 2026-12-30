@@ -45,7 +45,7 @@ export const projects: Project[] = [
   },
   {
     id: "novashop",
-    tech: ["Next.js 16", "React 19", "Tailwind CSS", "Zustand", "Formik", "Yup", "Node.js", "Express", "MongoDB", "Mongoose", "JWT"],
+    tech: ["Next.js 16", "React 19", "Tailwind CSS", "Zustand", "Formik", "Yup", "Node.js", "Express", "MongoDB", "Mongoose", "JWT", "Vitest"],
     links: [
       { kind: "liveDemo", href: "https://novashop-chi.vercel.app" },
       { kind: "frontend", href: "https://github.com/salarkarimibag-cmd/novashop" },
