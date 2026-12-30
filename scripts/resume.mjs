@@ -52,7 +52,7 @@ const resumes = {
       languages: "Languages",
     },
     summary:
-      "Front-end developer with a B.Sc. in Software Engineering, working with Next.js, React, TypeScript and Tailwind CSS. After military service and a break from coding, I came back to web development and built two complete online stores. The second, SK Supplement, is live with real payments, an admin panel and 400+ automated tests; I built it alone with a pull-request workflow and merged 206 PRs in about two months. I'm looking for a front-end role, or freelance projects.",
+      "Front-end developer with a B.Sc. in Software Engineering, working with Next.js, React, TypeScript and Tailwind CSS. After military service and a break from coding, I came back to web development and built two complete online stores. The second, SK Supplement, is live with real payments, an admin panel and 500+ automated tests; I built it alone with a pull-request workflow and more than 240 merged PRs. My latest project is an interactive 3D watch. I'm looking for a front-end role, or freelance projects.",
     experience: [
       {
         title: "Front-End Developer — SK Supplement (self-employed)",
@@ -60,40 +60,40 @@ const resumes = {
         meta: ["Online supplement store", link("sksupplement.shop"), link(`${gh}/sk-supplement`)],
         tech: "Next.js 16, React 19, TypeScript, Tailwind CSS v4, MongoDB/Mongoose, Zod, Vitest, GitHub Actions, Vercel",
         bullets: [
-          "Built a complete right-to-left (Persian) storefront with about 200 products, search and filters, cart, checkout, customer accounts and dark mode.",
-          "Built the admin panel for products, orders, discount codes and customers.",
+          "Built a complete right-to-left (Persian) storefront with about 200 products, search, cart, checkout, customer accounts and dark mode, plus an admin panel for products, orders, discount codes and customers.",
           "Integrated the ZarinPal payment gateway, plus card-to-card payment that an admin verifies. The server prices every order from product IDs, so a client can never change a price or a total.",
           "On the server: an order lifecycle where each status change is applied exactly once, JWT sessions, rate-limited public forms, transactional email (Resend), a daily reconciliation job and email alerts for server errors.",
-          "Wrote 406 unit tests in 42 files (Vitest). CI runs them with ESLint on every pull request. 610 commits and 206 merged PRs, each checked on a Vercel preview deployment before going live.",
+          "Wrote 500+ unit tests (Vitest). CI runs them with ESLint on every pull request. 680+ commits and 240+ merged PRs, each checked on a Vercel preview deployment before going live.",
         ],
       },
     ],
     projects: [
       {
-        title: "NovaShop — E-commerce storefront and REST API",
-        date: "Jul – Aug 2026",
-        meta: [link("novashop-chi.vercel.app"), link(`${gh}/novashop`), link(`${gh}/novashop-backend`)],
-        tech: "Next.js, React 19, Tailwind CSS, Zustand, Formik + Yup · Node.js, Express, MongoDB/Mongoose, JWT",
+        title: "Anatomy of Time — Interactive 3D watch (concept project)",
+        date: "Dec 2026",
+        meta: [link("anatomy-of-time-chi.vercel.app"), link(`${gh}/anatomy-of-time`)],
+        tech: "Next.js 16, React 19, TypeScript, Three.js, React Three Fiber, GLSL, GSAP, Tailwind CSS",
         bullets: [
-          "Storefront with product filtering by brand and category, sorting, cart, wishlist, checkout, saved addresses and order history, plus admin pages for products and users.",
-          "Express API in layers (routes → controllers → repositories) with JWT authentication, admin-only routes, request validation, input sanitizing, rate limiting and central error handling.",
+          "A mechanical watch that opens over five scroll-driven scenes, with metal and leather drawn by custom GLSL shaders. Bilingual, with its own camera views for phones and a resolution that adapts to slow devices.",
         ],
       },
       {
-        title: "Personal portfolio",
-        date: "Dec 2026",
-        meta: [link("salarkarimi.vercel.app")],
-        tech: "Next.js 16, TypeScript, Tailwind CSS",
+        title: "NovaShop — E-commerce storefront and REST API",
+        date: "Jul – Aug, Dec 2026",
+        meta: [link("novashop-chi.vercel.app"), link(`${gh}/novashop`), link(`${gh}/novashop-backend`)],
+        tech: "Next.js, React 19, Tailwind CSS, Zustand, Formik + Yup · Node.js, Express, MongoDB/Mongoose, JWT, Vitest",
         bullets: [
-          "Bilingual Persian/English site with right-to-left layout, light and dark themes, per-language SEO metadata, a sitemap and link-preview images. Lighthouse: 100 for accessibility and SEO.",
+          "Storefront with product filtering by brand and category, sorting, cart, wishlist, checkout, saved addresses and order history, plus admin pages for products, orders and users.",
+          "Express API in layers (routes → controllers → repositories) with JWT authentication, admin-only routes, request validation, input sanitizing, rate limiting and central error handling.",
+          "200+ automated API tests (Vitest), including simultaneous purchases of the last item in stock, run in GitHub Actions.",
         ],
       },
     ],
     skills: [
-      ["Front end", "TypeScript, JavaScript (ES6+), React, Next.js (App Router, Server Components), HTML, CSS, Tailwind CSS, Sass, Zustand, Redux, Formik, Yup, Zod"],
+      ["Front end", "TypeScript, JavaScript (ES6+), React, Next.js (App Router, Server Components), HTML, CSS, Tailwind CSS, Sass, Three.js, React Three Fiber, GSAP, Zustand, Redux, Formik, Yup, Zod"],
       ["Back end", "Node.js, Express, MongoDB, Mongoose, REST APIs, JWT authentication, payment-gateway integration"],
       ["Testing & tools", "Vitest, ESLint, Git, GitHub (pull requests, Actions CI), Vercel"],
-      ["Practices", "responsive and right-to-left layouts, accessibility, SEO"],
+      ["Practices", "responsive and right-to-left layouts, accessibility and SEO (Lighthouse 100 for both on my portfolio)"],
     ],
     education: [
       ["B.Sc. in Software Engineering", "Yazdanpanah Institute of Higher Education, Sanandaj", "2014 – 2016"],
@@ -123,7 +123,7 @@ const resumes = {
       languages: "زبان‌ها",
     },
     summary:
-      "توسعه‌دهنده‌ی فرانت‌اند با مدرک کارشناسی مهندسی نرم‌افزار هستم و با Next.js، React، TypeScript و Tailwind CSS کار می‌کنم. بعد از سربازی و مدتی دوری از برنامه‌نویسی، دوباره به توسعه‌ی وب برگشتم و دو فروشگاه آنلاین کامل ساختم. دومی، SK Supplement، سایتی زنده با پرداخت واقعی، پنل مدیریت و بیش از ۴۰۰ تست خودکار است که آن را به‌تنهایی و با روال Pull Request ساختم و در حدود دو ماه ۲۰۶ PR را ادغام کردم. به دنبال موقعیت فرانت‌اند یا پروژه‌های فریلنسری هستم.",
+      "توسعه‌دهنده‌ی فرانت‌اند با مدرک کارشناسی مهندسی نرم‌افزار هستم و با Next.js، React، TypeScript و Tailwind CSS کار می‌کنم. بعد از سربازی و مدتی دوری از برنامه‌نویسی، دوباره به توسعه‌ی وب برگشتم و دو فروشگاه آنلاین کامل ساختم. دومی، SK Supplement، سایتی زنده با پرداخت واقعی، پنل مدیریت و بیش از ۵۰۰ تست خودکار است که آن را به‌تنهایی و با روال Pull Request ساختم، با بیش از ۲۴۰ PR ادغام‌شده. تازه‌ترین پروژه‌ام یک ساعت سه‌بعدی تعاملی است. به دنبال موقعیت فرانت‌اند یا پروژه‌های فریلنسری هستم.",
     experience: [
       {
         title: "توسعه‌دهنده‌ی فرانت‌اند — SK Supplement (خویش‌فرما)",
@@ -131,40 +131,40 @@ const resumes = {
         meta: ["فروشگاه آنلاین مکمل‌های ورزشی", link("sksupplement.shop"), link(`${gh}/sk-supplement`)],
         tech: "Next.js 16, React 19, TypeScript, Tailwind CSS v4, MongoDB/Mongoose, Zod, Vitest, GitHub Actions, Vercel",
         bullets: [
-          "یک فروشگاه کامل راست‌چین (فارسی) با حدود ۲۰۰ محصول ساختم، با جست‌وجو و فیلتر، سبد خرید، تسویه‌حساب، حساب کاربری مشتری و حالت تاریک.",
-          "پنل مدیریت محصولات، سفارش‌ها، کدهای تخفیف و مشتری‌ها را ساختم.",
+          "یک فروشگاه کامل راست‌چین (فارسی) با حدود ۲۰۰ محصول ساختم، با جست‌وجو، سبد خرید، تسویه‌حساب، حساب مشتری و حالت تاریک، به‌همراه پنل مدیریت محصولات، سفارش‌ها، کدهای تخفیف و مشتری‌ها.",
           "درگاه پرداخت زرین‌پال و پرداخت کارت‌به‌کارت با تأیید مدیر را راه‌اندازی کردم. سرور قیمت هر سفارش را خودش از روی شناسه‌ی محصولات حساب می‌کند، پس کاربر هیچ‌وقت نمی‌تواند قیمت یا مبلغ کل را تغییر دهد.",
           "در سمت سرور: چرخه‌ی سفارشی که هر تغییر وضعیت در آن فقط یک بار انجام می‌شود، احراز هویت با JWT، محدودیت درخواست روی فرم‌های عمومی، ایمیل‌های خودکار (Resend)، بررسی روزانه‌ی خودکار سفارش‌ها و هشدار ایمیلی برای خطاهای سرور.",
-          "۴۰۶ تست واحد در ۴۲ فایل (Vitest) نوشتم که CI آن‌ها را همراه ESLint روی هر Pull Request اجرا می‌کند. پروژه ۶۱۰ کامیت و ۲۰۶ PR ادغام‌شده دارد و هر تغییر پیش از انتشار روی نسخه‌ی پیش‌نمایش Vercel بررسی شده است.",
+          "بیش از ۵۰۰ تست واحد (Vitest) نوشتم که CI آن‌ها را همراه ESLint روی هر Pull Request اجرا می‌کند. پروژه بیش از ۶۸۰ کامیت و ۲۴۰ PR ادغام‌شده دارد و هر تغییر پیش از انتشار روی نسخه‌ی پیش‌نمایش Vercel بررسی شده است.",
         ],
       },
     ],
     projects: [
       {
-        title: "NovaShop — فروشگاه آنلاین و API",
-        date: "تیر تا شهریور ۱۴۰۵",
-        meta: [link("novashop-chi.vercel.app"), link(`${gh}/novashop`), link(`${gh}/novashop-backend`)],
-        tech: "Next.js, React 19, Tailwind CSS, Zustand, Formik + Yup · Node.js, Express, MongoDB/Mongoose, JWT",
+        title: "کالبدشکافی زمان — ساعت سه‌بعدی تعاملی (پروژه‌ی مفهومی)",
+        date: "دی ۱۴۰۵",
+        meta: [link("anatomy-of-time-chi.vercel.app"), link(`${gh}/anatomy-of-time`)],
+        tech: "Next.js 16, React 19, TypeScript, Three.js, React Three Fiber, GLSL, GSAP, Tailwind CSS",
         bullets: [
-          "فروشگاهی با فیلتر محصولات بر اساس برند و دسته‌بندی، مرتب‌سازی، سبد خرید، علاقه‌مندی‌ها، تسویه‌حساب، آدرس‌های ذخیره‌شده و تاریخچه‌ی سفارش‌ها، به‌همراه صفحه‌های مدیریت محصولات و کاربران.",
-          "API با Express و ساختار لایه‌ای (routes → controllers → repositories): احراز هویت JWT با مسیرهای مخصوص مدیر، اعتبارسنجی درخواست‌ها، پاک‌سازی ورودی‌ها، محدودیت درخواست و مدیریت متمرکز خطا.",
+          "ساعتی مکانیکی که با اسکرول در پنج صحنه باز می‌شود، با جنس فلز و چرمی که با شیدرهای GLSL ساخته‌ام. دوزبانه، با نماهای جداگانه‌ی دوربین برای گوشی و وضوحی که با دستگاه‌های کند تنظیم می‌شود.",
         ],
       },
       {
-        title: "پورتفولیوی شخصی",
-        date: "آذر ۱۴۰۵",
-        meta: [link("salarkarimi.vercel.app")],
-        tech: "Next.js 16, TypeScript, Tailwind CSS",
+        title: "NovaShop — فروشگاه آنلاین و API",
+        date: "تیر تا شهریور، آذر و دی ۱۴۰۵",
+        meta: [link("novashop-chi.vercel.app"), link(`${gh}/novashop`), link(`${gh}/novashop-backend`)],
+        tech: "Next.js, React 19, Tailwind CSS, Zustand, Formik + Yup · Node.js, Express, MongoDB/Mongoose, JWT, Vitest",
         bullets: [
-          "سایت دوزبانه‌ی فارسی و انگلیسی با چیدمان راست‌چین، تم روشن و تاریک، متادیتای سئو برای هر زبان، نقشه‌ی سایت و تصویر پیش‌نمایش لینک. امتیاز Lighthouse: ۱۰۰ در دسترس‌پذیری و سئو.",
+          "فروشگاهی با فیلتر محصولات بر اساس برند و دسته‌بندی، مرتب‌سازی، سبد خرید، علاقه‌مندی‌ها، تسویه‌حساب، آدرس‌های ذخیره‌شده و تاریخچه‌ی سفارش‌ها، به‌همراه صفحه‌های مدیریت محصولات، سفارش‌ها و کاربران.",
+          "API با Express و ساختار لایه‌ای (routes → controllers → repositories): احراز هویت JWT با مسیرهای مخصوص مدیر، اعتبارسنجی درخواست‌ها، پاک‌سازی ورودی‌ها، محدودیت درخواست و مدیریت متمرکز خطا.",
+          "بیش از ۲۰۰ تست خودکار برای API (Vitest)، از جمله خرید هم‌زمان آخرین موجودی، با اجرای خودکار در GitHub Actions.",
         ],
       },
     ],
     skills: [
-      ["فرانت‌اند", "TypeScript, JavaScript (ES6+), React, Next.js (App Router, Server Components), HTML, CSS, Tailwind CSS, Sass, Zustand, Redux, Formik, Yup, Zod"],
+      ["فرانت‌اند", "TypeScript, JavaScript (ES6+), React, Next.js (App Router, Server Components), HTML, CSS, Tailwind CSS, Sass, Three.js, React Three Fiber, GSAP, Zustand, Redux, Formik, Yup, Zod"],
       ["بک‌اند", "Node.js, Express, MongoDB, Mongoose, REST API, JWT"],
       ["تست و ابزارها", "Vitest, ESLint, Git, GitHub (Pull Requests, Actions CI), Vercel"],
-      ["مهارت‌های تکمیلی", "طراحی واکنش‌گرا و راست‌چین، دسترس‌پذیری، سئو، اتصال به درگاه پرداخت"],
+      ["مهارت‌های تکمیلی", "طراحی واکنش‌گرا و راست‌چین، دسترس‌پذیری و سئو (هر دو امتیاز ۱۰۰ در Lighthouse پورتفولیو)، اتصال به درگاه پرداخت"],
     ],
     education: [
       ["کارشناسی مهندسی نرم‌افزار", "مؤسسه آموزش عالی یزدان‌پناه، سنندج", "۱۳۹۳ تا ۱۳۹۵"],
@@ -206,7 +206,7 @@ function html(r, lang, phones) {
   @font-face { font-family: Vazirmatn; src: url("${vazirmatn}") format("woff2"); font-weight: 100 900; }
   @page { size: A4; margin: 11mm 14mm; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: ${fa ? "Vazirmatn" : "Geist"}, sans-serif; font-size: ${fa ? 9.2 : 9.6}pt; line-height: ${fa ? 1.55 : 1.42}; color: #1c1917; }
+  body { font-family: ${fa ? "Vazirmatn" : "Geist"}, sans-serif; font-size: ${fa ? 9.2 : 9.6}pt; line-height: ${fa ? 1.48 : 1.42}; color: #1c1917; }
   bdi { font-family: Geist, sans-serif; }
   a { color: inherit; text-decoration: none; }
   h1 { font-size: 24pt; font-weight: 700; line-height: 1.2; letter-spacing: ${fa ? 0 : "-0.02em"}; }

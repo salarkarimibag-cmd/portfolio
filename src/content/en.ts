@@ -39,7 +39,7 @@ const en: Content = {
   },
   about: [
     "I grew up in a small village, far from the tech world, and studied software engineering: first an associate degree in Kermanshah, then a B.Sc. in Sanandaj. University gave me the theory; I learned the craft by building, with one rule: everything I learn has to become a real product.",
-    "My first serious project was NovaShop, a complete online store with a Next.js front end and a separate Express and MongoDB API backed by more than 200 automated tests. Then I built SK Supplement: in about two months, over 600 commits and 200 pull requests took it from an empty page to a live store with real payments, an admin panel and more than 400 automated tests. My latest project is Anatomy of Time, a 3D mechanical watch that opens layer by layer as you scroll.",
+    "My first serious project was NovaShop, a complete online store with a Next.js front end and a separate Express and MongoDB API backed by more than 200 automated tests. Then I built SK Supplement: over 680 commits and 240 pull requests took it from an empty page to a live store with real payments, an admin panel and more than 500 automated tests. My latest project is Anatomy of Time, a 3D mechanical watch that opens layer by layer as you scroll.",
     "On the front end, I care about the details users feel: fast pages, clean right-to-left layouts, accessible forms, and prices that are always calculated on the server, never in the browser. I write code the next developer can read easily, and I cover the sensitive parts, like carts and orders, with automated tests.",
     "I'm looking for a mid-level front-end role where I can own features from design to release, or a freelance project I can take from idea to launch.",
   ],
@@ -65,9 +65,9 @@ const en: Content = {
       highlights: [
         "ZarinPal gateway and card-to-card payments; the final price is always computed on the server",
         "Admin panel for products, orders, discount codes and combo packs",
-        "400+ automated tests with Vitest, plus lint and test checks in GitHub Actions",
+        "500+ automated tests with Vitest, plus lint and test checks in GitHub Actions",
       ],
-      badges: ["400+ tests", "200+ PRs"],
+      badges: ["500+ tests", "240+ PRs"],
       imageAlt: "The SK Supplement store's home page",
     },
     "anatomy-of-time": {
