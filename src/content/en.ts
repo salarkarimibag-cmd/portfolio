@@ -4,7 +4,7 @@ const en: Content = {
   meta: {
     title: "Salar Karimi | Front-End Developer",
     description:
-      "Portfolio of Salar Karimi, a mid-level front-end developer working with Next.js, React, TypeScript and Tailwind CSS.",
+      "Salar Karimi, front-end developer with React and Next.js. Built the SK Supplement store and a 3D watch, Anatomy of Time. Open to full-time and freelance work.",
   },
   name: "Salar Karimi",
   role: "Mid-Level Front-End Developer",

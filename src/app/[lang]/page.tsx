@@ -7,7 +7,7 @@ import ExternalLink from "@/components/ui/ExternalLink";
 import { getContent } from "@/content";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
-import { hasLocale } from "@/lib/i18n";
+import { hasLocale, otherLocale } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
@@ -30,6 +30,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: content.name,
+      // The name as the other language writes it, so a search for either
+      // spelling leads to the same person.
+      alternateName: getContent(otherLocale(lang)).name,
       jobTitle: content.role,
       description: content.meta.description,
       url: pageUrl,
