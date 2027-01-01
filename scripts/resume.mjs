@@ -34,7 +34,7 @@ const resumes = {
   en: {
     dir: "ltr",
     name: "Salar Karimi",
-    title: "Front-End Developer · Next.js · React · TypeScript",
+    title: "Mid-Level Front-End Developer · Next.js · React · TypeScript",
     contact: [
       "Karaj, Iran",
       "Military service completed",
@@ -52,7 +52,7 @@ const resumes = {
       languages: "Languages",
     },
     summary:
-      "Front-end developer with a B.Sc. in Software Engineering, working with Next.js, React, TypeScript and Tailwind CSS. After military service and a break from coding, I came back to web development and built two complete online stores. The second, SK Supplement, is live with real payments, an admin panel and 500+ automated tests; I built it alone with a pull-request workflow and more than 240 merged PRs. My latest project is an interactive 3D watch. I'm looking for a front-end role, or freelance projects.",
+      "Front-end developer with a B.Sc. in Software Engineering, working with Next.js, React, TypeScript and Tailwind CSS. I have built two complete online stores: NovaShop and SK Supplement. The latter is live with real payments, an admin panel and 500+ automated tests; I built it alone with a pull-request workflow and more than 240 merged PRs. My latest project is an interactive 3D watch. I'm looking for a mid-level front-end role, or freelance projects.",
     experience: [
       {
         title: "Front-End Developer — SK Supplement (self-employed)",
@@ -79,7 +79,7 @@ const resumes = {
       },
       {
         title: "NovaShop — E-commerce storefront and REST API",
-        date: "Jul – Aug, Dec 2026",
+        date: "2026",
         meta: [link("novashop-chi.vercel.app"), link(`${gh}/novashop`), link(`${gh}/novashop-backend`)],
         tech: "Next.js, React 19, Tailwind CSS, Zustand, Formik + Yup · Node.js, Express, MongoDB/Mongoose, JWT, Vitest",
         bullets: [
@@ -105,7 +105,7 @@ const resumes = {
   fa: {
     dir: "rtl",
     name: "سالار کریمی",
-    title: "توسعه‌دهنده‌ی فرانت‌اند · Next.js · React · TypeScript",
+    title: "توسعه‌دهنده‌ی فرانت‌اند (میدلول) · Next.js · React · TypeScript",
     contact: [
       "کرج، البرز",
       "پایان خدمت",
@@ -123,7 +123,7 @@ const resumes = {
       languages: "زبان‌ها",
     },
     summary:
-      "توسعه‌دهنده‌ی فرانت‌اند با مدرک کارشناسی مهندسی نرم‌افزار هستم و با Next.js، React، TypeScript و Tailwind CSS کار می‌کنم. بعد از سربازی و مدتی دوری از برنامه‌نویسی، دوباره به توسعه‌ی وب برگشتم و دو فروشگاه آنلاین کامل ساختم. دومی، SK Supplement، سایتی زنده با پرداخت واقعی، پنل مدیریت و بیش از ۵۰۰ تست خودکار است که آن را به‌تنهایی و با روال Pull Request ساختم، با بیش از ۲۴۰ PR ادغام‌شده. تازه‌ترین پروژه‌ام یک ساعت سه‌بعدی تعاملی است. به دنبال موقعیت فرانت‌اند یا پروژه‌های فریلنسری هستم.",
+      "توسعه‌دهنده‌ی فرانت‌اند با مدرک کارشناسی مهندسی نرم‌افزار هستم و با Next.js، React، TypeScript و Tailwind CSS کار می‌کنم. دو فروشگاه آنلاین کامل ساخته‌ام: NovaShop و SK Supplement. دومی سایتی زنده با پرداخت واقعی، پنل مدیریت و بیش از ۵۰۰ تست خودکار است که آن را به‌تنهایی و با روال Pull Request ساختم، با بیش از ۲۴۰ PR ادغام‌شده. تازه‌ترین پروژه‌ام یک ساعت سه‌بعدی تعاملی است. به دنبال موقعیت میدلول فرانت‌اند یا پروژه‌های فریلنسری هستم.",
     experience: [
       {
         title: "توسعه‌دهنده‌ی فرانت‌اند — SK Supplement (خویش‌فرما)",
@@ -150,7 +150,7 @@ const resumes = {
       },
       {
         title: "NovaShop — فروشگاه آنلاین و API",
-        date: "تیر تا شهریور، آذر و دی ۱۴۰۵",
+        date: "۱۴۰۵",
         meta: [link("novashop-chi.vercel.app"), link(`${gh}/novashop`), link(`${gh}/novashop-backend`)],
         tech: "Next.js, React 19, Tailwind CSS, Zustand, Formik + Yup · Node.js, Express, MongoDB/Mongoose, JWT, Vitest",
         bullets: [
@@ -229,7 +229,7 @@ function html(r, lang, phones) {
 <body>
   <h1>${esc(r.name)}</h1>
   <div class="title">${fa ? r.title.replace(/[A-Za-z][\w.]*/g, (m) => ltr(m)) : esc(r.title)}</div>
-  <div class="contact">${contact.join(" · ")}</div>
+  <div class="contact"><div>${contact.slice(0, 3 + phones.length).join(" · ")}</div><div>${contact.slice(3 + phones.length).join(" · ")}</div></div>
 
   <h2>${r.h.summary}</h2>
   <p>${esc(r.summary)}</p>
